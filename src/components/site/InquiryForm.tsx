@@ -1,11 +1,10 @@
-import { MessageCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { Building2, Send } from "lucide-react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { services, whatsappUrl } from "@/lib/company";
+
+import { Eyebrow } from "./Eyebrow";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100),
@@ -14,14 +13,17 @@ const schema = z.object({
     .trim()
     .regex(/^[+\d][\d\s-]{7,15}$/, "Enter a valid phone number"),
   email: z.union([z.literal(""), z.string().trim().email("Enter a valid email").max(255)]),
-  interest: z.string().max(100),
-  message: z.string().trim().min(5, "Please tell us a little about your enquiry").max(1000),
+  location: z.string().trim().max(150),
+  reach: z.enum(["Phone call", "WhatsApp"]),
+  interest: z.string().min(1, "Please select a service"),
+  message: z.string().trim().min(5, "Please tell us a little about your requirement").max(1000),
 });
 
 type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
 
-const selectClass =
-  "flex h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-base shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring md:text-sm";
+const dark = "oklch(0.15 0.008 60)";
+const control =
+  "w-full border border-white/20 bg-transparent px-4 text-base text-white placeholder:text-white/40 focus:border-accent focus:outline-hidden";
 
 /**
  * There is no backend yet, so submitting opens WhatsApp to the business number with the
@@ -52,8 +54,10 @@ export function InquiryForm() {
       `Name: ${v.name}`,
       `Phone: ${v.phone}`,
       v.email && `Email: ${v.email}`,
-      v.interest && `Interested in: ${v.interest}`,
-      `Message: ${v.message}`,
+      v.location && `Property / location: ${v.location}`,
+      `Service: ${v.interest}`,
+      `Best way to reach me: ${v.reach}`,
+      `Details: ${v.message}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -64,12 +68,15 @@ export function InquiryForm() {
     }
   }
 
-  const field = (id: keyof Errors, label: string, input: React.ReactNode) => (
-    <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
+  const field = (id: keyof Errors, label: string, input: ReactNode, required = false) => (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold">
+        {label}
+        {required && <span className="text-accent"> *</span>}
+      </label>
       {input}
       {errors[id] && (
-        <p role="alert" className="text-sm text-[oklch(0.72_0.19_25)]">
+        <p role="alert" className="mt-1.5 text-sm text-[oklch(0.75_0.17_25)]">
           {errors[id]}
         </p>
       )}
@@ -80,79 +87,148 @@ export function InquiryForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-border bg-card p-7"
+      style={{ backgroundColor: dark }}
+      className="space-y-6 p-7 text-white shadow-2xl md:p-10"
     >
-      <div>
-        <h2 className="font-display text-2xl font-semibold">Send an enquiry</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Tell us about your project and we will get back to you.
-        </p>
+      <div className="flex items-center gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary">
+          <Building2 className="h-7 w-7" />
+        </div>
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Project enquiry</p>
+          <h2 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">
+            Send an enquiry
+          </h2>
+        </div>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+
+      <div className="grid gap-6 sm:grid-cols-2">
         {field(
           "name",
           "Name",
-          <Input id="name" name="name" autoComplete="name" placeholder="Your name" />,
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            placeholder="Your full name"
+            className={`${control} h-14`}
+          />,
+          true,
         )}
         {field(
           "phone",
           "Phone",
-          <Input
+          <input
             id="phone"
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+91 98xxx xxxxx"
+            placeholder="Your contact number"
+            className={`${control} h-14`}
           />,
+          true,
         )}
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {field(
-          "email",
-          "Email (optional)",
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-          />,
-        )}
-        {field(
-          "interest",
-          "I am interested in",
-          <select id="interest" name="interest" className={selectClass} defaultValue="">
-            <option value="">Select a service</option>
-            {services.map((s) => (
-              <option key={s.title} value={s.title}>
-                {s.title}
-              </option>
-            ))}
-            <option value="Something else">Something else</option>
-          </select>,
-        )}
-      </div>
+
+      {field(
+        "email",
+        "Email",
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com (optional)"
+          className={`${control} h-14`}
+        />,
+      )}
+
+      {field(
+        "location",
+        "Property / Location",
+        <input
+          id="location"
+          name="location"
+          placeholder="Building, society or area of the property"
+          className={`${control} h-14`}
+        />,
+      )}
+
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold">
+          Best way to reach you<span className="text-accent"> *</span>
+        </legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["Phone call", "We will call you back"],
+              ["WhatsApp", "We will message you"],
+            ] as const
+          ).map(([value, hint], i) => (
+            <label
+              key={value}
+              className="block cursor-pointer border border-white/20 px-4 py-3 has-[:checked]:border-accent has-[:checked]:bg-white/5"
+            >
+              <input
+                type="radio"
+                name="reach"
+                value={value}
+                defaultChecked={i === 0}
+                className="sr-only"
+              />
+              <span className="block font-bold uppercase tracking-wide">{value}</span>
+              <span className="block text-sm text-white/60">{hint}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {field(
+        "interest",
+        "Service interested in",
+        <select
+          id="interest"
+          name="interest"
+          defaultValue=""
+          className={`${control} h-14 [&_option]:bg-[oklch(0.15_0.008_60)]`}
+        >
+          <option value="">Select a service</option>
+          {services.map((s) => (
+            <option key={s.title} value={s.title}>
+              {s.title}
+            </option>
+          ))}
+          <option value="Something else">Something else</option>
+        </select>,
+        true,
+      )}
+
       {field(
         "message",
-        "Message",
-        <Textarea
+        "Project details",
+        <textarea
           id="message"
           name="message"
           rows={5}
-          placeholder="Tell us about your property or project"
+          placeholder="Briefly describe the property and your requirement"
+          className={`${control} py-3`}
         />,
+        true,
       )}
-      <button
-        type="submit"
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-      >
-        <MessageCircle className="h-4 w-4" /> Send enquiry on WhatsApp
-      </button>
-      <p className="text-xs text-muted-foreground">
-        {sent
-          ? "WhatsApp should have opened with your enquiry. Press send there to deliver it."
-          : "This opens WhatsApp with your enquiry filled in, ready to send."}
-      </p>
+
+      <div>
+        <button
+          type="submit"
+          className="inline-flex items-center gap-3 bg-primary px-8 py-4 font-bold text-white transition-opacity hover:opacity-90"
+        >
+          <Send className="h-5 w-5" /> Send enquiry
+        </button>
+        <p className="mt-4 text-sm text-white/55">
+          {sent
+            ? "WhatsApp should have opened with your enquiry. Press send there to deliver it."
+            : "Sending opens WhatsApp with your enquiry filled in, ready to send."}
+        </p>
+      </div>
     </form>
   );
 }

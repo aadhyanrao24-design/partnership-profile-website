@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { ContactButtons } from "@/components/site/ContactButtons";
+import { Eyebrow } from "@/components/site/Eyebrow";
 import { Logo } from "@/components/site/Logo";
 import { ServiceGrid } from "@/components/site/ServiceGrid";
 import { company } from "@/lib/company";
@@ -25,39 +26,27 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="brand-backdrop relative overflow-hidden border-b border-border/70">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-            maskImage: "linear-gradient(to bottom, black 30%, transparent 95%)",
-          }}
-        />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
+      <section className="brand-backdrop text-white">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:py-28 lg:grid-cols-[1.5fr_1fr]">
           <div>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-accent" /> Goregaon East, Mumbai
-            </p>
-            <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+            <Eyebrow dark>Goregaon East, Mumbai</Eyebrow>
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
               Building, redeveloping and advising on Mumbai real estate.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/70">
               {company.legalName} is a partnership firm working across development, redevelopment,
               land and property transactions, and advisory for developers and investors.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 to="/services"
-                className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 What we do
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium transition-colors hover:bg-secondary"
+                className="inline-flex items-center gap-1.5 border border-white/30 px-7 py-3.5 text-sm font-bold transition-colors hover:bg-white/10"
               >
                 Visit our office <ArrowUpRight className="h-4 w-4" />
               </Link>
@@ -65,19 +54,18 @@ function Home() {
             <ContactButtons className="mt-4" />
           </div>
 
-          <aside className="self-end rounded-2xl border border-border bg-card p-7 shadow-sm">
-            <Logo className="mb-6 h-16 w-auto" />
+          <aside className="self-end border border-white/15 bg-white/5 p-8">
+            <Logo className="mb-6 h-20 w-20 object-cover" />
             <dl className="space-y-4 text-sm">
               {[
                 ["Firm", company.legalName],
                 ["Established", company.established],
                 ["Structure", "Partnership firm, three partners"],
+                ["Office", "Goregaon (East), Mumbai"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                    {k}
-                  </dt>
-                  <dd className="mt-1 font-medium">{v}</dd>
+                  <dt className="text-xs font-bold uppercase tracking-widest text-accent">{k}</dt>
+                  <dd className="mt-1 font-semibold">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -85,17 +73,17 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="mx-auto max-w-7xl px-5 py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-accent">Services</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">
+            <Eyebrow>Services</Eyebrow>
+            <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight md:text-5xl">
               What Adron Realty does
             </h2>
           </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 font-display font-bold text-primary"
           >
             All services <ArrowRight className="h-4 w-4" />
           </Link>
@@ -105,14 +93,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-t border-border/70 bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14">
-          <h2 className="max-w-xl font-display text-2xl font-semibold tracking-tight md:text-3xl">
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-14">
+          <h2 className="max-w-xl font-display text-2xl font-extrabold tracking-tight md:text-3xl">
             Talk to the Adron Realty team about your project.
           </h2>
           <Link
             to="/contact"
-            className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90"
+            className="bg-white px-7 py-3.5 text-sm font-bold text-primary transition-opacity hover:opacity-90"
           >
             Contact us
           </Link>

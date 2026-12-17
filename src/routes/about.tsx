@@ -25,7 +25,7 @@ function About() {
       <PageHeading eyebrow="About" title="A partnership built around Mumbai property.">
         {company.legalName}, based in Goregaon East.
       </PageHeading>
-      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.6fr_1fr]">
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1.6fr_1fr]">
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           <p>
             Adron Realty was formed in December 2026 by three working partners to take on real
@@ -40,21 +40,18 @@ function About() {
           <p>
             <Link
               to="/services"
-              className="font-medium text-foreground underline underline-offset-4"
+              className="font-semibold text-primary underline underline-offset-4"
             >
               See our services
             </Link>{" "}
             or{" "}
-            <Link
-              to="/contact"
-              className="font-medium text-foreground underline underline-offset-4"
-            >
+            <Link to="/contact" className="font-semibold text-primary underline underline-offset-4">
               get in touch
             </Link>
             .
           </p>
         </div>
-        <dl className="h-fit space-y-5 rounded-2xl border border-border bg-card p-7 text-sm">
+        <dl className="h-fit space-y-5 border border-border bg-card p-8 text-sm shadow-sm">
           {[
             ["Firm", company.legalName],
             ["Established", company.established],
@@ -62,10 +59,8 @@ function About() {
             ["Office", "Goregaon East, Mumbai"],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                {k}
-              </dt>
-              <dd className="mt-1 font-medium">{v}</dd>
+              <dt className="text-xs font-bold uppercase tracking-widest text-primary">{k}</dt>
+              <dd className="mt-1 font-semibold">{v}</dd>
             </div>
           ))}
         </dl>

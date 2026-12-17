@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { company } from "@/lib/company";
 
+/** The supplied logo (black tile). Falls back to a black "A" tile if the image cannot load. */
 export function Logo({ className = "" }: { className?: string }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
@@ -14,10 +15,10 @@ export function Logo({ className = "" }: { className?: string }) {
   if (failed) {
     return (
       <span
-        className={`inline-block font-display text-xl font-semibold tracking-wide ${className}`}
+        aria-label="Adron Realty"
+        className={`inline-flex aspect-square items-center justify-center bg-black font-display text-2xl font-extrabold text-primary ${className}`}
       >
-        <span className="text-[oklch(0.65_0.17_250)]">ADRON</span>{" "}
-        <span className="text-muted-foreground">REALTY</span>
+        A
       </span>
     );
   }

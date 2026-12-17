@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+import { Eyebrow } from "./Eyebrow";
+
+/** Dark brown-to-black band at the top of each inner page. */
 export function PageHeading({
   eyebrow,
   title,
@@ -10,13 +13,17 @@ export function PageHeading({
   children?: ReactNode;
 }) {
   return (
-    <section className="brand-backdrop border-b border-border/70">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <p className="text-xs font-medium uppercase tracking-widest text-accent">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
+    <section className="brand-backdrop text-white">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:py-28">
+        <Eyebrow dark>{eyebrow}</Eyebrow>
+        <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">
           {title}
         </h1>
-        {children && <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{children}</p>}
+        {children && (
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl">
+            {children}
+          </p>
+        )}
       </div>
     </section>
   );

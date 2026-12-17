@@ -25,11 +25,11 @@ function Services() {
       <PageHeading eyebrow="Services" title="What Adron Realty does">
         From development and redevelopment to land, development rights and advisory.
       </PageHeading>
-      <section className="mx-auto max-w-6xl px-5 py-16">
+      <section className="mx-auto max-w-7xl px-5 py-20">
         <ServiceGrid />
         <p className="mt-10 text-muted-foreground">
           Have a project in mind?{" "}
-          <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">
+          <Link to="/contact" className="font-semibold text-primary underline underline-offset-4">
             Contact the firm
           </Link>
           .

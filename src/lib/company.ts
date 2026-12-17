@@ -22,6 +22,15 @@ export const company = {
   // Business phone (from the visiting card). Drives the Call and WhatsApp buttons.
   phone: "98334 05230" as string,
   email: "" as string,
+  // Social profile links. Paste the full URL (https://...) to switch each one on.
+  social: {
+    instagram: "" as string,
+    twitter: "" as string,
+    facebook: "" as string,
+  },
+  // Embedded Google map (no API key needed).
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Accord+Classic+Station+Road+Goregaon+East+Mumbai+400063&output=embed",
 } as const;
 
 export const partners = [
@@ -76,3 +85,8 @@ export const contactLinks = {
     ? `https://wa.me/${withCountry}?text=${encodeURIComponent("Hello Adron Realty, I would like to enquire about your services.")}`
     : "",
 };
+
+/** WhatsApp link with a custom pre-filled message (empty string when no phone is set). */
+export function whatsappUrl(text: string) {
+  return digits ? `https://wa.me/${withCountry}?text=${encodeURIComponent(text)}` : "";
+}

@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { company } from "@/lib/company";
 
 import { MobileContactBar } from "./ContactButtons";
+import { SocialLinks } from "./SocialLinks";
 import { Logo } from "./Logo";
 
 const nav = [
@@ -84,7 +85,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <p>
             © {new Date().getFullYear()} {company.legalName}. All rights reserved.
           </p>
-          <p>Goregaon East, Mumbai, Maharashtra</p>
+          <SocialLinks />
         </div>
       </footer>
     </div>

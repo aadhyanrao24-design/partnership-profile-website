@@ -19,9 +19,8 @@ export const company = {
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Accord+Classic+Station+Road+Goregaon+East+Mumbai+400063",
   },
-  // The business phone number is on the visiting card, which was not available when
-  // this site was built. Add it here (for example "+91 98xxx xxxxx") and it will appear.
-  phone: "" as string,
+  // Business phone (from the visiting card). Drives the Call and WhatsApp buttons.
+  phone: "98334 05230" as string,
   email: "" as string,
 } as const;
 

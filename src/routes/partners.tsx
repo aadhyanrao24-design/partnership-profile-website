@@ -28,7 +28,7 @@ function Partners() {
         <ul className="grid gap-5 md:grid-cols-3">
           {partners.map((p) => (
             <li key={p.name} className="rounded-2xl border border-border bg-card p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-display text-lg font-semibold text-primary-foreground">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue font-display text-lg font-semibold text-white">
                 {p.name
                   .split(" ")
                   .map((w) => w[0])

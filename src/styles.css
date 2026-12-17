@@ -58,6 +58,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-red: var(--brand-red);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-blue: var(--brand-blue);
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -75,26 +78,32 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 0.625rem;
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.24 0.03 55);
-  --card: oklch(0.99 0.007 85);
-  --card-foreground: oklch(0.24 0.03 55);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.3 0.045 55);
-  --primary-foreground: oklch(0.975 0.012 85);
-  --secondary: oklch(0.94 0.02 82);
-  --secondary-foreground: oklch(0.3 0.045 55);
-  --muted: oklch(0.94 0.02 82);
-  --muted-foreground: oklch(0.5 0.03 60);
-  --accent: oklch(0.58 0.13 45);
-  --accent-foreground: oklch(0.99 0.007 85);
+  /* Brand colours taken from the Adron Realty logo and card. */
+  --brand-red: oklch(0.56 0.205 25);
+  --brand-amber: oklch(0.79 0.16 70);
+  --brand-blue: oklch(0.5 0.18 258);
+  --brand-brown: oklch(0.42 0.07 62);
+  --background: oklch(0.14 0.008 60);
+  --foreground: oklch(0.96 0.012 80);
+  --card: oklch(0.19 0.012 58);
+  --card-foreground: oklch(0.96 0.012 80);
+  --popover: oklch(0.19 0.012 58);
+  --popover-foreground: oklch(0.96 0.012 80);
+  --primary: oklch(0.56 0.205 25);
+  --primary-foreground: oklch(0.99 0.005 80);
+  --secondary: oklch(0.23 0.025 58);
+  --secondary-foreground: oklch(0.96 0.012 80);
+  --muted: oklch(0.23 0.025 58);
+  --muted-foreground: oklch(0.74 0.025 75);
+  --accent: oklch(0.79 0.16 70);
+  --accent-foreground: oklch(0.2 0.03 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.89 0.02 80);
-  --input: oklch(0.89 0.02 80);
-  --ring: oklch(0.58 0.13 45);
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.79 0.16 70);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -160,4 +169,14 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+}
+
+/* Brown-to-black backdrop, as on the Adron Realty card. */
+.brand-backdrop {
+  background-image: linear-gradient(
+    to bottom,
+    var(--brand-brown) 0%,
+    oklch(0.2 0.02 55) 55%,
+    oklch(0.13 0.006 60) 100%
+  );
 }

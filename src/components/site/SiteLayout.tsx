@@ -43,7 +43,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
           <Link
             to="/contact"
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:inline-block"
+            className="hidden rounded-full bg-brand-blue px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 md:inline-block"
           >
             Get in touch
           </Link>

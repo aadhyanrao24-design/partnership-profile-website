@@ -13,8 +13,11 @@ export function Logo({ className = "" }: { className?: string }) {
 
   if (failed) {
     return (
-      <span className={`font-display text-xl font-semibold tracking-wide ${className}`}>
-        ADRON REALTY
+      <span
+        className={`inline-block font-display text-xl font-semibold tracking-wide ${className}`}
+      >
+        <span className="text-[oklch(0.65_0.17_250)]">ADRON</span>{" "}
+        <span className="text-muted-foreground">REALTY</span>
       </span>
     );
   }

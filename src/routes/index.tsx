@@ -7,6 +7,7 @@ import {
   LineChart,
   MapPin,
   Megaphone,
+  MessageCircle,
   Phone,
   Mail,
   Ruler,
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { company, partners, services } from "@/lib/company";
+import { company, contactLinks, partners, services } from "@/lib/company";
 
 const title = "Adron Realty | Real estate development & advisory, Mumbai";
 const description =
@@ -67,6 +68,28 @@ function Logo({ className = "" }: { className?: string }) {
       className={className}
       onError={() => setFailed(true)}
     />
+  );
+}
+
+function ContactButtons({ className = "" }: { className?: string }) {
+  if (!contactLinks.tel) return null;
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      <a
+        href={contactLinks.tel}
+        className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-sm transition-opacity hover:opacity-90"
+      >
+        <Phone className="h-4 w-4" /> Call {company.phone}
+      </a>
+      <a
+        href={contactLinks.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 rounded-full bg-[oklch(0.62_0.17_150)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90"
+      >
+        <MessageCircle className="h-4 w-4" /> WhatsApp us
+      </a>
+    </div>
   );
 }
 
@@ -140,6 +163,7 @@ function Index() {
                   Visit our office <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
+              <ContactButtons className="mt-4" />
             </div>
 
             <aside className="self-end rounded-2xl border border-border bg-card p-7 shadow-sm">
@@ -275,14 +299,7 @@ function Index() {
                   </a>
                 </address>
               </div>
-              {company.phone && (
-                <div className="flex gap-4">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0" />
-                  <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="hover:underline">
-                    {company.phone}
-                  </a>
-                </div>
-              )}
+              <ContactButtons />
               {company.email && (
                 <div className="flex gap-4">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0" />
@@ -296,7 +313,26 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border/70">
+      {contactLinks.tel && (
+        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-border bg-border md:hidden">
+          <a
+            href={contactLinks.tel}
+            className="flex items-center justify-center gap-2 bg-accent py-3.5 text-sm font-semibold text-accent-foreground"
+          >
+            <Phone className="h-4 w-4" /> Call
+          </a>
+          <a
+            href={contactLinks.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 bg-[oklch(0.62_0.17_150)] py-3.5 text-sm font-semibold text-white"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp
+          </a>
+        </div>
+      )}
+
+      <footer className="border-t border-border/70 pb-16 md:pb-0">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legalName}. All rights reserved.

@@ -65,3 +65,15 @@ export const services = [
     body: "Property investment, project funding facilitation and investor relations.",
   },
 ] as const;
+
+// Contact links derived from `company.phone`. Both are empty strings until a number is set.
+// WhatsApp needs the country code: a bare 10-digit Indian number gets +91 added.
+const digits = company.phone.replace(/\D/g, "");
+const withCountry = digits.length === 10 ? `91${digits}` : digits.replace(/^0+/, "");
+
+export const contactLinks = {
+  tel: digits ? `tel:+${withCountry}` : "",
+  whatsapp: digits
+    ? `https://wa.me/${withCountry}?text=${encodeURIComponent("Hello Adron Realty, I would like to enquire about your services.")}`
+    : "",
+};
